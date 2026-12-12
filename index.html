@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raju Hair Salon | 90s and 2000s Bollywood songs</title>
+<meta name="description" content="Non-stop 90s and 2000s Bollywood songs on an old barber shop radio. Free, no signup, plays in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: the barber shop photo shown whole like a printed photograph, a maroon transistor-radio card beneath it */
+  --cream:#f3e7cb; --paper:#fbf4e2; --maroon:#5e1f28; --leather:#7a2a33; --ochre:#d9a23b; --ink:#2b1a10; --wood:#5a3a22; --muted:#5b4330;
+  --display:'Yatra One','Hind',serif;
+  --body:'Hind','Noto Sans Devanagari',system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.5 var(--body)}
+button,input{font:inherit}
+button{cursor:pointer;color:inherit}
+h1,p{margin:0}
+
+/* the whole photo is shown, like a printed photograph, so nothing in it is cropped */
+.hero{width:calc(100% - 24px);max-width:900px;margin:18px auto 0;padding:10px;background:var(--paper);border-radius:6px;box-shadow:0 14px 34px rgba(43,26,16,.35)}
+.hero img{display:block;width:100%;height:auto;border-radius:2px}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+main{max-width:640px;margin:22px auto 0;padding:0 16px 24px}
+.tag{text-align:center;font-weight:700;font-size:15px;color:var(--ochre);margin-bottom:10px}
+.radio{background:var(--maroon);color:var(--paper);border-radius:22px;padding:18px 18px 22px;box-shadow:0 18px 40px rgba(43,26,16,.45),inset 0 0 0 3px rgba(251,244,226,.14)}
+
+.dial{position:relative;height:30px;margin:0 8px 8px;border-bottom:2px solid rgba(251,244,226,.55);background:repeating-linear-gradient(90deg,rgba(251,244,226,.55) 0 1px,transparent 1px 14px) bottom/100% 12px repeat-x no-repeat}
+.needle{position:absolute;bottom:0;left:25%;width:3px;height:30px;margin-left:-1px;background:var(--ochre);border-radius:2px;box-shadow:0 0 8px var(--ochre);transition:left .5s cubic-bezier(.3,.8,.3,1)}
+.radio[data-st="2000s"] .needle{left:75%}
+.stations{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.st{border:2px solid rgba(251,244,226,.4);background:transparent;border-radius:12px;padding:8px 10px;text-align:center;font-weight:700;font-size:20px;line-height:1.25}
+.st small{display:block;font-size:14px;font-weight:600;opacity:.92}
+.st[aria-selected="true"]{background:var(--paper);color:var(--maroon);border-color:var(--paper)}
+
+.mirror{background:var(--wood);padding:10px;border-radius:10px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.3)}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden}
+.screen iframe,.screen #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.veil{position:absolute;inset:0;width:100%;display:grid;place-content:center;justify-items:center;gap:8px;border:0;background:rgba(43,10,15,.6);color:var(--paper);font:400 24px/1.2 var(--display)}
+.veil[hidden]{display:none}
+.veil svg{width:54px;height:54px}
+
+.now{margin:14px 2px 8px;min-height:4.4em}
+.label{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ochre)}
+.title{font-size:19px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.seek{display:flex;align-items:center;gap:10px;font-size:14px;font-variant-numeric:tabular-nums}
+.seek input{flex:1;min-width:0}
+input[type=range]{accent-color:var(--ochre)}
+.ctrls{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px 0 8px}
+.ib{width:48px;height:48px;border-radius:50%;border:2px solid rgba(251,244,226,.5);background:transparent;display:grid;place-items:center;padding:0}
+.ib svg{width:22px;height:22px;fill:currentColor}
+.ib.big{width:68px;height:68px;background:var(--ochre);border-color:var(--ochre);color:var(--ink)}
+.ib.big svg{width:30px;height:30px}
+.ib[aria-pressed="true"]{background:rgba(251,244,226,.18);border-color:var(--paper)}
+.ib:disabled{opacity:.5;cursor:default}
+.vol{display:flex;align-items:center;gap:10px;font-size:14px;justify-content:center}
+.vol input{width:min(240px,60%)}
+.msg{min-height:1.5em;margin-top:10px;font-size:15px;color:var(--ochre);text-align:center}
+.grille{height:26px;margin-top:12px;border-radius:6px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.35) 0 3px,transparent 3px 9px)}
+.links{margin-top:12px;text-align:center;font-size:15px}
+.links a{color:var(--paper)}
+.btn-focus:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+
+footer{max-width:640px;margin:0 auto;padding:8px 16px 40px;font-size:14px;color:var(--muted)}
+footer p+p{margin-top:6px}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <img id="scene" src="barber.jpg" alt="A barber shaving a customer at a roadside shop under a tree, with a mirror, film posters, a signboard and a bicycle" width="1536" height="1024">
+  <h1 class="sr" lang="hi">राजू हेयर सैलून</h1>
+</header>
+
+<main>
+  <section class="radio" id="radio" data-st="90s" aria-label="Radio player">
+    <p class="tag">90s and 2000s Bollywood, non-stop</p>
+    <div class="dial" aria-hidden="true"><span class="needle"></span></div>
+    <div class="stations" role="tablist" aria-label="Choose a decade">
+      <button class="st" role="tab" id="t90" data-st="90s" aria-selected="true">90s<small lang="hi">नब्बे का दशक</small></button>
+      <button class="st" role="tab" id="t00" data-st="2000s" aria-selected="false">2000s<small lang="hi">दो हज़ार का दौर</small></button>
+    </div>
+
+    <div class="mirror">
+      <div class="screen">
+        <div id="yt"></div>
+        <button class="veil" id="veil" type="button" aria-label="Tune in and play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+          <span lang="hi">रेडियो चालू करो</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="now" aria-live="polite">
+      <p class="label">Now playing</p>
+      <p class="title" id="title">Loading the radio...</p>
+    </div>
+
+    <div class="seek">
+      <span id="cur">0:00</span>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek in song" disabled>
+      <span id="dur">0:00</span>
+    </div>
+
+    <div class="ctrls">
+      <button class="ib" id="shuffle" type="button" aria-pressed="true" aria-label="Shuffle" title="Shuffle" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4-4 4V8h-2.6l-3.2 4.2L14.4 16H17v-3l4 4-4 4v-3h-3.6l-3.6-4.8L6.2 17H3v-2h2.2l3-4-3-4H3V5h3.2l3.6 4.8L13.4 6H17z"/></svg>
+      </button>
+      <button class="ib" id="prev" type="button" aria-label="Previous song" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+      </button>
+      <button class="ib big" id="play" type="button" aria-label="Play" disabled>
+        <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="ib" id="next" type="button" aria-label="Next song" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+      </button>
+    </div>
+
+    <label class="vol">Volume <input type="range" id="vol" min="0" max="100" value="80"></label>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="grille" aria-hidden="true"></div>
+    <p class="links"><a id="ytm" href="https://music.youtube.com/" target="_blank" rel="noopener">Open this station on YouTube Music</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>Songs play through YouTube's own player, so every song stays with its artists and labels. Some songs may be skipped if their owners do not allow playing outside YouTube.</p>
+  <p>Tip: press the space bar to play or pause.</p>
+</footer>
+
+<script>
+(function(){
+'use strict';
+
+/* ----- CONFIG: the playlists for each decade -----
+   Each station tries its first playlist, then the next ones if the first will not play.
+   To use your own, paste the part after "list=" from any YouTube playlist link. */
+var STATIONS={
+  '90s':  ['PLqyhv-UBGjwyp1pJCtkf_6ww4WkoIUDaL','PLMRKdK25AuPVjHl9Kdb-gkBy0Cm7Zi2xo','PLjX1y3b7UCtRUt82uuNbcj3jJtS27TsKV'],
+  '2000s':['PLC6CF5YRxBLBfHmJ9I8RvYXDTHC1Z3gUP','PLMRKdK25AuPVWjRkvga2A58T8wFdCoM3U','PLdHyFLAZY0Mn5YUib9X2XxsS_pOBOIbO1']
+};
+/* ----- end of config ----- */
+
+var $=function(id){return document.getElementById(id)};
+var radio=$('radio'),veil=$('veil'),titleEl=$('title'),msg=$('msg'),seek=$('seek'),curEl=$('cur'),durEl=$('dur'),
+    playBtn=$('play'),playIcon=$('playIcon'),shuffleBtn=$('shuffle'),ytm=$('ytm');
+var ICON_PLAY='M8 5v14l11-7z',ICON_PAUSE='M6 5h4v14H6zM14 5h4v14h-4z';
+var station='90s',li=0,player=null,ready=false,shuffle=true,errRun=0,dragging=false,playing=false;
+
+function list(){return STATIONS[station][li]}
+function setTitle(t){titleEl.textContent=t}
+function note(t){msg.textContent=t||''}
+function fmt(t){t=Math.max(0,Math.floor(t||0));var m=Math.floor(t/60),s=t%60;return m+':'+(s<10?'0':'')+s}
+function setIcon(on){
+  playing=on;
+  playIcon.firstElementChild.setAttribute('d',on?ICON_PAUSE:ICON_PLAY);
+  playBtn.setAttribute('aria-label',on?'Pause':'Play');
+}
+function updateLink(){ytm.href='https://music.youtube.com/playlist?list='+list()}
+function enable(){
+  [seek,playBtn,shuffleBtn,$('prev'),$('next')].forEach(function(b){b.disabled=false});
+}
+function nowPlaying(){
+  try{
+    var d=player.getVideoData();
+    if(d&&d.title){
+      setTitle(d.title);document.title=d.title+' | Raju Hair Salon';
+      if('mediaSession' in navigator&&window.MediaMetadata){
+        navigator.mediaSession.metadata=new MediaMetadata({title:d.title,artist:d.author||'Raju Hair Salon',artwork:[{src:'barber.jpg',sizes:'1536x1024',type:'image/jpeg'}]});
+      }
+    }
+  }catch(e){}
+}
+function loadList(autoplay){
+  updateLink();errRun=0;
+  if(!ready)return;
+  var o={listType:'playlist',list:list(),index:0};
+  if(autoplay)player.loadPlaylist(o);else player.cuePlaylist(o);
+  setTimeout(function(){try{player.setShuffle(shuffle)}catch(e){}},600);
+}
+function togglePlay(){
+  if(!ready)return;
+  veil.hidden=true;
+  var s=player.getPlayerState();
+  if(s===1||s===3)player.pauseVideo();else player.playVideo();
+}
+
+function onReady(){
+  ready=true;enable();
+  player.setVolume(parseInt($('vol').value,10));
+  try{player.setShuffle(shuffle)}catch(e){}
+  setTitle('Press play to tune in');
+  if('mediaSession' in navigator){
+    try{
+      navigator.mediaSession.setActionHandler('play',function(){player.playVideo()});
+      navigator.mediaSession.setActionHandler('pause',function(){player.pauseVideo()});
+      navigator.mediaSession.setActionHandler('previoustrack',function(){player.previousVideo()});
+      navigator.mediaSession.setActionHandler('nexttrack',function(){player.nextVideo()});
+    }catch(e){}
+  }
+}
+function onState(e){
+  var s=e.data;
+  if(s===1){errRun=0;note('');veil.hidden=true;setIcon(true);nowPlaying()}
+  else if(s===2||s===0||s===5||s===-1){setIcon(false)}
+}
+function onError(){
+  errRun++;
+  if(errRun>=5){
+    if(li<STATIONS[station].length-1){
+      li++;note('That playlist would not play here. Trying another one...');loadList(true);
+    }else{
+      note('YouTube would not play these songs here. Use the link below to open this station on YouTube Music.');
+      setTitle('Could not play this station');
+    }
+    return;
+  }
+  setTitle('Skipping a song that cannot play here...');
+  try{player.nextVideo()}catch(e){}
+}
+
+window.onYouTubeIframeAPIReady=function(){
+  var pv={listType:'playlist',list:list(),controls:0,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3,disablekb:1,fs:0};
+  if(/^https?:/.test(location.protocol))pv.origin=location.origin;
+  player=new YT.Player('yt',{width:'100%',height:'100%',playerVars:pv,events:{onReady:onReady,onStateChange:onState,onError:onError}});
+};
+var sc=document.createElement('script');
+sc.src='https://www.youtube.com/iframe_api';sc.async=true;
+sc.onerror=function(){setTitle('Could not reach YouTube');note('Check your internet connection, or open the station on YouTube Music with the link below.')};
+document.head.appendChild(sc);
+
+/* controls */
+playBtn.onclick=togglePlay;
+veil.onclick=togglePlay;
+$('next').onclick=function(){if(ready)player.nextVideo()};
+$('prev').onclick=function(){if(ready)player.previousVideo()};
+shuffleBtn.onclick=function(){
+  shuffle=!shuffle;shuffleBtn.setAttribute('aria-pressed',String(shuffle));
+  if(ready)try{player.setShuffle(shuffle)}catch(e){}
+};
+$('vol').oninput=function(){if(ready)player.setVolume(parseInt(this.value,10))};
+seek.addEventListener('input',function(){dragging=true;if(ready)curEl.textContent=fmt(player.getDuration()*seek.value/1000)});
+seek.addEventListener('change',function(){if(ready){player.seekTo(player.getDuration()*seek.value/1000,true)}dragging=false});
+setInterval(function(){
+  if(!ready||!player.getDuration)return;
+  var d=player.getDuration(),c=player.getCurrentTime();
+  if(d>0&&!dragging){seek.value=Math.round(c/d*1000);curEl.textContent=fmt(c);durEl.textContent=fmt(d)}
+},500);
+
+Array.prototype.forEach.call(document.querySelectorAll('.st'),function(b){
+  b.onclick=function(){
+    var st=b.getAttribute('data-st');
+    if(st===station)return;
+    station=st;li=0;radio.setAttribute('data-st',st);
+    Array.prototype.forEach.call(document.querySelectorAll('.st'),function(x){x.setAttribute('aria-selected',String(x===b))});
+    note('');setTitle('Tuning in...');veil.hidden=true;
+    loadList(true);
+  };
+});
+document.addEventListener('keydown',function(e){
+  if(e.code==='Space'&&!/^(BUTTON|INPUT|A|TEXTAREA)$/.test(e.target.tagName)){e.preventDefault();togglePlay()}
+});
+updateLink();
+})();
+</script>
+</body>
+</html>
